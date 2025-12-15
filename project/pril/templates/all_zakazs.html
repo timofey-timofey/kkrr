@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказы</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/css/uikit.min.css" />
+</head>
+<body class="uk-container">
+
+    <h1>Заказы</h1>
+
+    <div class="uk-margin">
+        <a href="{% url 'add_zakaz' %}" class="uk-button">Добавить заказ</a>
+        <a href="{% url 'search' %}" class="uk-button">Поиск</a>
+    </div>
+
+    <div class="uk-child-width-1-2@m" uk-grid>
+        {% for zakaz in zakazs %}
+        <div>
+            <div class="uk-card">
+                <div class="uk-card-body">
+                    <h3 class="uk-card-title">Заказ №{{ zakaz.id }}</h3>
+                    <p>Клиент: {{ zakaz.client.name }}</p>
+                    <p>Товар: {{ zakaz.tovar.name }}</p>
+                    <p>Статус: {{ zakaz.status.name }}</p>
+                    <a href="{% url 'update_status' zakaz.id %}" class="uk-button">Изменить статус</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="uk-width-1-1">
+            <div class="uk-alert">Заказов нет</div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Поиск</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/css/uikit.min.css" />
+</head>
+<body class="uk-container">
+
+    <h1>Поиск заказов</h1>
+
+    <form method="get" class="uk-margin">
+        <input class="uk-input" type="text" name="q" placeholder="Имя клиента" value="{{ query }}">
+        <button class="uk-button" type="submit">Найти</button>
+    </form>
+
+    {% if query %}
+        <h2>Результаты для "{{ query }}":</h2>
+
+        {% for zakaz in zakazs %}
+        <div class="uk-card">
+            <div class="uk-card-body">
+                <h3>Заказ №{{ zakaz.id }}</h3>
+                <p>Клиент: {{ zakaz.client.name }}</p>
+                <p>Товар: {{ zakaz.tovar.name }}</p>
+                <p>Статус: {{ zakaz.status.name }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <div class="uk-alert">Ничего не найдено</div>
+        {% endfor %}
+    {% endif %}
+
+    <a href="{% url 'all_zakazs' %}" class="uk-button">Назад</a>
+
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Изменить статус</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/css/uikit.min.css" />
+</head>
+<body class="uk-container">
+
+    <h1>Изменить статус заказа №{{ zakaz.id }}</h1>
+
+    <div class="uk-margin">
+        <p>Клиент: {{ zakaz.client.name }}</p>
+        <p>Товар: {{ zakaz.tovar.name }}</p>
+        <p>Текущий статус: {{ zakaz.status.name }}</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="uk-margin">
+            <select class="uk-select" name="status" required>
+                {% for status in statuses %}
+                    <option value="{{ status.name }}">{{ status.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button class="uk-button" type="submit">Обновить</button>
+        <a href="{% url 'all_zakazs' %}" class="uk-button">Отмена</a>
+    </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit.min.js"></script>
+</body>
+</html>
